@@ -1,10 +1,11 @@
 package com.example.journalapp.backend
+import jakarta.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 
-class JournalRepo {
+class JournalRepo @Inject constructor() {
 
     private val _journalList =
         MutableStateFlow<List<JournalEntry>>(emptyList())

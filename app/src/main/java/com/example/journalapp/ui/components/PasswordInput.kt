@@ -95,7 +95,6 @@ fun PasswordField(
                     modifier = Modifier.fillMaxSize(0.5f)
                 )
             }
-            //eye icon to control visibility
         }
     }
 }

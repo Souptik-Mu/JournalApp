@@ -38,7 +38,7 @@ import com.example.journalapp.ui.theme.JournalAppTheme
 import com.example.journalapp.ui.theme.TextStyles
 
 @Composable
-fun SignupFragment(navigator: NavHostController = rememberNavController()){
+fun SignupFragment(onSignupSuccess: () -> Unit){
 
     var name by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
@@ -102,7 +102,7 @@ fun SignupFragment(navigator: NavHostController = rememberNavController()){
                                 errorText = "Auth Error! " + result.msg
                             }
                             is AuthResult.Success -> {
-                                navigator.navigate(LiveScreen.Home.route)
+                                onSignupSuccess()
                             }
                         }
                     },
@@ -124,6 +124,6 @@ fun SignupFragment(navigator: NavHostController = rememberNavController()){
 @Composable
 fun SignupPreview(){
     JournalAppTheme {
-        SignupFragment()
+        SignupFragment({})
     }
 }

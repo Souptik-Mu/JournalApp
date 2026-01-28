@@ -33,7 +33,7 @@ import com.example.journalapp.ui.theme.JournalAppTheme
 import com.example.journalapp.ui.theme.TextStyles
 
 @Composable
-fun WelcomeFragment(navigator: NavHostController = rememberNavController()) {
+fun WelcomeFragment(onLogin: () -> Unit , onSignup :()-> Unit) {
     Box(modifier = Modifier
         .fillMaxSize()
     ) {
@@ -57,7 +57,7 @@ fun WelcomeFragment(navigator: NavHostController = rememberNavController()) {
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Button(
-                    onClick = {navigator.navigate(LiveScreen.Login.route)},
+                    onClick = onLogin,
                     modifier = Modifier
                         .fillMaxWidth(0.6f)
                         .height(50.dp),
@@ -71,7 +71,7 @@ fun WelcomeFragment(navigator: NavHostController = rememberNavController()) {
                     Text(text = "Login", style = MaterialTheme.typography.bodyLarge)
                 }
                 Button(
-                    onClick = {navigator.navigate(LiveScreen.Signup.route)},
+                    onClick = onSignup,
                     modifier = Modifier
                         .fillMaxWidth(0.6f)
                         .height(50.dp),
@@ -98,6 +98,6 @@ fun WelcomeFragment(navigator: NavHostController = rememberNavController()) {
 @Composable
 fun SplashPreview(){
     JournalAppTheme {
-        WelcomeFragment()
+        WelcomeFragment({},{})
     }
 }

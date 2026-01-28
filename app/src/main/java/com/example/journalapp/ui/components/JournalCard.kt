@@ -49,7 +49,7 @@ import com.example.journalapp.ui.theme.clippedShadow
 
 
 @Composable
-fun JournalCard(journal : JournalEntry, onClick: ()-> Unit){ // here can be added events
+fun JournalCard(journal : JournalEntry, onClick: ()-> Unit){
 
     Surface(
         shape= RoundedCornerShape(12.dp),

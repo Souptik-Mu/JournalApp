@@ -1,10 +1,12 @@
 package com.example.journalapp.backend
 
 import androidx.lifecycle.ViewModel
+import dagger.hilt.android.lifecycle.HiltViewModel
+import jakarta.inject.Inject
 import kotlinx.coroutines.flow.StateFlow
 
-
-class JournalListVM(
+@HiltViewModel
+class JournalListVM @Inject constructor(
     private val repository: JournalRepo
 ) : ViewModel() {
 

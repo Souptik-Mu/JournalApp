@@ -38,7 +38,7 @@ import com.example.journalapp.ui.theme.TextStyles
 
 
 @Composable
-fun LoginFragment(navigator: NavHostController = rememberNavController()){
+fun LoginFragment(onLoginSuccess: () -> Unit){
     //login
     //please login to acc
     //name
@@ -90,16 +90,14 @@ fun LoginFragment(navigator: NavHostController = rememberNavController()){
                         when(val result = AuthMan.login(name,passwState.toString())){
                             is AuthResult.Error -> {
                                 errorText = "Auth Error! " + result.msg
-                                navigator.navigate("journal")
                             }
                             is AuthResult.Success -> {
-                                navigator.navigate(LiveScreen.Home.route)
+                                onLoginSuccess()
                             }
                         }
                     },
                     "Login"
                 )
-                //DreamyButton({})
             }
         }
 
@@ -124,7 +122,7 @@ fun handleLoginButton(){
 @Composable
 fun LoginPreview(){
     JournalAppTheme {
-        LoginFragment()
+        LoginFragment({})
     }
 }
 

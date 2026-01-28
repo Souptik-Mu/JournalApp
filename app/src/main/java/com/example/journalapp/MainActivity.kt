@@ -4,29 +4,26 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountBox
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
-import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navigation
+import dagger.hilt.android.AndroidEntryPoint
+import com.example.journalapp.backend.JournalListVM
+import com.example.journalapp.backend.LiveScreen
+import com.example.journalapp.ui.fragment.HomePage
+import com.example.journalapp.ui.fragment.JournalPage
+import com.example.journalapp.ui.fragment.LoginFragment
+import com.example.journalapp.ui.fragment.SignupFragment
+import com.example.journalapp.ui.fragment.WelcomeFragment
 import com.example.journalapp.ui.theme.JournalAppTheme
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,79 +39,76 @@ class MainActivity : ComponentActivity() {
 @PreviewScreenSizes
 @Composable
 fun JournalAppApp() {
-    var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.HOME) }
-
-    NavigationSuiteScaffold(
-        navigationSuiteItems = {
-            AppDestinations.entries.forEach {
-                item(
-                    icon = {
-                        Icon(
-                            it.icon,
-                            contentDescription = it.label
-                        )
-                    },
-                    label = { Text(it.label) },
-                    selected = it == currentDestination,
-                    onClick = { currentDestination = it }
-                )
-            }
-        }
-    ) {
-        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            Greeting(
-                name = "Android",
-                modifier = Modifier.padding(innerPadding)
-            )
-        }
-    }
-}
-// add hilt and kapt dependency
-/*
-@Composable
-fun MyMainComponent( modifier: Modifier = Modifier.padding(all = 10.dp)) {
     val navCtrl = rememberNavController()
 
     NavHost(
         navCtrl,
         LiveScreen.Welcome.route
-    ){
-        composable(LiveScreen.Welcome.route){ WelcomeFragment(navCtrl) }
-        composable(LiveScreen.Login.route){ LoginFragment(navCtrl) }
-        composable(LiveScreen.Signup.route){ SignupFragment(navCtrl) }
+    ) {
+        composable(LiveScreen.Welcome.route) {
+            WelcomeFragment(
+                onLogin= {
+                    navCtrl.navigate(LiveScreen.Login.route)
+                },
+                onSignup= {
+                    navCtrl.navigate(LiveScreen.Signup.route)
+                }
+            )
+        }
+        composable(LiveScreen.Login.route) {
+            LoginFragment(
+                onLoginSuccess= {
+                    navCtrl.navigate(LiveScreen.Home.route) {
+                        popUpTo(LiveScreen.Welcome.route) { inclusive = true }
+                    }
+                }
+            )
+        }
+        composable(LiveScreen.Signup.route) {
+            SignupFragment(
+                onSignupSuccess= {
+                    navCtrl.navigate(LiveScreen.Home.route){
+                        popUpTo(LiveScreen.Welcome.route) { inclusive = true }
+                    }
+                }
+            )
+        }
 
-        navigation(startDestination = LiveScreen.Home.route, route= "Home_graph"){
-            composable(LiveScreen.Home.route) { HomePage(JournalListVM(JournalRepo())) } // what to do here?
-            composable(LiveScreen.Profile.route) {  }
+        navigation(startDestination = LiveScreen.Home.route, route = "Home_graph") {
+            composable(LiveScreen.Home.route) {
+                val vm: JournalListVM = hiltViewModel()
+                HomePage(vm)
+                //JournalListVM(JournalRepo())
+            }
+            composable(LiveScreen.Profile.route) { }
             composable("journal") {
                 val viewModel: JournalListVM = viewModel()
                 JournalPage(viewModel)
             }
+            /*
+            composable(
+                route = "${LiveScreen.Editor.route}/{journalId}",
+                arguments = listOf(
+                    navArgument("journalId") {
+                        type = NavType.LongType
+                        defaultValue = -1
+                    }
+                )
+            ) {
+                JournalEditorScreen(
+                    onBack = { navController.popBackStack() }
+                )
+            }
+            * */
         }
     }
-}*/
-
-enum class AppDestinations(
-    val label: String,
-    val icon: ImageVector,
-) {
-    HOME("Home", Icons.Default.Home),
-    FAVORITES("Favorites", Icons.Default.Favorite),
-    PROFILE("Profile", Icons.Default.AccountBox),
 }
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
 
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
     JournalAppTheme {
-        Greeting("Android")
+        JournalAppApp()
     }
 }

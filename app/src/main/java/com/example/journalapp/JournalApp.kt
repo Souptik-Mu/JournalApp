@@ -5,5 +5,5 @@ import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp
 class JournalApp : Application() {
-
+    //Root of DI system
 }
