@@ -9,9 +9,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import androidx.navigation.navigation
 import dagger.hilt.android.AndroidEntryPoint
 import com.example.journalapp.backend.JournalListVM
@@ -22,6 +24,7 @@ import com.example.journalapp.ui.fragment.LoginFragment
 import com.example.journalapp.ui.fragment.SignupFragment
 import com.example.journalapp.ui.fragment.WelcomeFragment
 import com.example.journalapp.ui.theme.JournalAppTheme
+import androidx.compose.runtime.collectAsState
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -77,29 +80,41 @@ fun JournalAppApp() {
         navigation(startDestination = LiveScreen.Home.route, route = "Home_graph") {
             composable(LiveScreen.Home.route) {
                 val vm: JournalListVM = hiltViewModel()
-                HomePage(vm)
-                //JournalListVM(JournalRepo())
+                HomePage(
+                    vm,
+                    onAdd = { navCtrl.navigate(LiveScreen.Journal.route) },
+                    onCardClicked = { id->
+                        navCtrl.navigate("${LiveScreen.Journal.route}?journalId=${id}")
+                        // here in route ?key=value defines optional argument
+                    }
+                )
             }
-            composable(LiveScreen.Profile.route) { }
-            composable("journal") {
-                val viewModel: JournalListVM = viewModel()
-                JournalPage(viewModel)
-            }
-            /*
             composable(
-                route = "${LiveScreen.Editor.route}/{journalId}",
+                route = "${LiveScreen.Journal.route}?journalId={j_Id}",
                 arguments = listOf(
-                    navArgument("journalId") {
+                    navArgument("j_Id") {
                         type = NavType.LongType
                         defaultValue = -1
                     }
                 )
             ) {
-                JournalEditorScreen(
-                    onBack = { navController.popBackStack() }
+                val vm: JournalListVM = hiltViewModel()
+
+                val id = it.arguments?.getLong("j_Id") ?: -1
+                val journal = if(id == -1L) null else vm.journalList.collectAsState().value.find { it.id == id }
+
+                JournalPage(
+                    journal = journal,
+                    onBack = { navCtrl.popBackStack() },
+                    onDone = {entry->
+                        if(journal==null)
+                            vm.addEntry(entry) //TODO : This not working (probably)
+
+                        navCtrl.popBackStack()
+                    }
                 )
             }
-            * */
+            composable(LiveScreen.Profile.route) { }
         }
     }
 }

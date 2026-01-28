@@ -1,8 +1,6 @@
 package com.example.journalapp.ui.fragment
 
 import android.content.res.Configuration
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -51,20 +49,18 @@ import com.example.journalapp.ui.theme.TextStyles
 import java.time.LocalDate
 
 
-@RequiresApi(Build.VERSION_CODES.S)
 @Composable
-fun HomePage(vm : JournalListVM ){
+fun HomePage(vm : JournalListVM, onAdd: ()->Unit, onCardClicked: (Long)->Unit ){
     val journalList by vm.journalList.collectAsState()
-   HomeBody(journalList)
+   HomeBody(journalList, onAdd,onCardClicked)
 }
 
 
-@RequiresApi(Build.VERSION_CODES.S)
 @Composable
-fun HomeBody(journalList :List<JournalEntry>){
+fun HomeBody(journalList :List<JournalEntry>, onAdd: ()->Unit, onCardClicked: (Long)->Unit){
     Scaffold(
-        topBar = { Topbar() },
-        floatingActionButton = { FAB({/* navigate to journal edit page*/}) }
+        topBar = { HomeTopbar() },
+        floatingActionButton = { HomeFAB(onAdd) }
     ) { innerPadding->
 
         Image(painterResource(R.drawable.backg6),
@@ -88,7 +84,7 @@ fun HomeBody(journalList :List<JournalEntry>){
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(items=journalList,key= {it.id}){ item ->
-                    JournalCard(item,{})
+                    JournalCard(item, { onCardClicked(item.id) })
                 }
             }
         }
@@ -96,7 +92,7 @@ fun HomeBody(journalList :List<JournalEntry>){
 }
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Topbar(){
+fun HomeTopbar(){
     TopAppBar(
         title = {
         },
@@ -141,7 +137,7 @@ fun Topbar(){
     )
 }
 @Composable
-fun FAB(onClick: ()->Unit){
+fun HomeFAB(onClick: ()->Unit){
     FloatingActionButton(onClick,
         shape = CircleShape,
         containerColor = Color(0xFFf39281),
@@ -159,7 +155,6 @@ fun FAB(onClick: ()->Unit){
 }
 
 
-@RequiresApi(Build.VERSION_CODES.S)
 @Preview(name = "Light Mode",showBackground = true,showSystemUi = true)
 @Preview(
     uiMode = Configuration.UI_MODE_NIGHT_YES,
@@ -199,7 +194,7 @@ fun HomePreview(){
         )
 
 
-        HomeBody(jl)
+        HomeBody(jl,{},{})
 
     }
 }

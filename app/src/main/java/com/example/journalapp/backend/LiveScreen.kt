@@ -5,5 +5,6 @@ sealed class LiveScreen(val route : String) {
     object Login : LiveScreen("login")
     object Signup : LiveScreen("signup")
     object Home : LiveScreen("home")
+    object Journal : LiveScreen("home/journal")
     object Profile : LiveScreen("home/profile")
 }

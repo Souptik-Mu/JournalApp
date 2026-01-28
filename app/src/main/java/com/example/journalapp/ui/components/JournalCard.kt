@@ -131,7 +131,6 @@ fun JournalCard(journal : JournalEntry, onClick: ()-> Unit){
 
 
 
-@RequiresApi(Build.VERSION_CODES.S)
 @Preview(name = "Light Mode",showBackground = true)
 @Preview(
     uiMode = Configuration.UI_MODE_NIGHT_YES,
