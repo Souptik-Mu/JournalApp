@@ -69,6 +69,7 @@ fun JournalAppApp() {
         }
     }
 }
+// add hilt and kapt dependency
 /*
 @Composable
 fun MyMainComponent( modifier: Modifier = Modifier.padding(all = 10.dp)) {
