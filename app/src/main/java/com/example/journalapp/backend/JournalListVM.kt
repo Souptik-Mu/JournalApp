@@ -1,5 +1,6 @@
 package com.example.journalapp.backend
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
@@ -14,7 +15,11 @@ class JournalListVM @Inject constructor(
         repository.journalList
 
     fun addEntry(entry: JournalEntry) {
+        Log.d("JournalListVM", "VM hash: ${this.hashCode()}")
+        Log.d("JournalListVM", "Entry : $entry")
         repository.addEntry(entry)
+        Log.d("JournalListVM", "Entry added")
+        Log.d("JournalListVM", "List : ${journalList.value}")
     }
 
     fun removeEntry(entry: JournalEntry) {

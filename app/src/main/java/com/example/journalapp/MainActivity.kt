@@ -25,6 +25,8 @@ import com.example.journalapp.ui.fragment.SignupFragment
 import com.example.journalapp.ui.fragment.WelcomeFragment
 import com.example.journalapp.ui.theme.JournalAppTheme
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -78,10 +80,15 @@ fun JournalAppApp() {
         }
 
         navigation(startDestination = LiveScreen.Home.route, route = "Home_graph") {
-            composable(LiveScreen.Home.route) {
-                val vm: JournalListVM = hiltViewModel()
+            composable(LiveScreen.Home.route) { entry->
+                val parentEntry = remember(entry) {
+                    navCtrl.getBackStackEntry("Home_graph")
+                }
+                val vm: JournalListVM = hiltViewModel(parentEntry)
+                val journalList by vm.journalList.collectAsState()
+
                 HomePage(
-                    vm,
+                    journalList,
                     onAdd = { navCtrl.navigate(LiveScreen.Journal.route) },
                     onCardClicked = { id->
                         navCtrl.navigate("${LiveScreen.Journal.route}?journalId=${id}")
@@ -98,7 +105,10 @@ fun JournalAppApp() {
                     }
                 )
             ) {
-                val vm: JournalListVM = hiltViewModel()
+                val parentEntry = remember(it) {
+                    navCtrl.getBackStackEntry("Home_graph")
+                }
+                val vm: JournalListVM = hiltViewModel(parentEntry)
 
                 val id = it.arguments?.getLong("j_Id") ?: -1
                 val journal = if(id == -1L) null else vm.journalList.collectAsState().value.find { it.id == id }
@@ -108,7 +118,7 @@ fun JournalAppApp() {
                     onBack = { navCtrl.popBackStack() },
                     onDone = {entry->
                         if(journal==null)
-                            vm.addEntry(entry) //TODO : This not working (probably)
+                            vm.addEntry(entry)
 
                         navCtrl.popBackStack()
                     }

@@ -1,6 +1,7 @@
 package com.example.journalapp.ui.fragment
 
 import android.content.res.Configuration
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -40,6 +41,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.journalapp.R
 import com.example.journalapp.backend.JournalEntry
 import com.example.journalapp.backend.JournalListVM
@@ -48,16 +50,8 @@ import com.example.journalapp.ui.theme.JournalAppTheme
 import com.example.journalapp.ui.theme.TextStyles
 import java.time.LocalDate
 
-
 @Composable
-fun HomePage(vm : JournalListVM, onAdd: ()->Unit, onCardClicked: (Long)->Unit ){
-    val journalList by vm.journalList.collectAsState()
-   HomeBody(journalList, onAdd,onCardClicked)
-}
-
-
-@Composable
-fun HomeBody(journalList :List<JournalEntry>, onAdd: ()->Unit, onCardClicked: (Long)->Unit){
+fun HomePage(journalList :List<JournalEntry>, onAdd: ()->Unit, onCardClicked: (Long)->Unit){
     Scaffold(
         topBar = { HomeTopbar() },
         floatingActionButton = { HomeFAB(onAdd) }
@@ -194,7 +188,7 @@ fun HomePreview(){
         )
 
 
-        HomeBody(jl,{},{})
+        HomePage(jl,{},{})
 
     }
 }
