@@ -14,6 +14,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
@@ -24,10 +26,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.example.journalapp.R
-import com.example.journalapp.backend.AuthMan
+import com.example.journalapp.backend.data.repository.AuthMan
 import com.example.journalapp.backend.AuthResult
 import com.example.journalapp.backend.LiveScreen
 import com.example.journalapp.ui.components.PasswordField
@@ -35,20 +38,26 @@ import com.example.journalapp.ui.components.SunsetButton
 import com.example.journalapp.ui.components.TextBox
 import com.example.journalapp.ui.theme.JournalAppTheme
 import com.example.journalapp.ui.theme.TextStyles
+import com.example.journalapp.ui.viewModels.AuthVM
 
 
 @Composable
-fun LoginFragment(onLoginSuccess: () -> Unit){
-    //login
-    //please login to acc
-    //name
-    //pass
-    //remember me
-    //login (buttn)
-    // Don;t have acc register
+fun LoginFragment(onLoginSuccess: () -> Unit, vm: AuthVM = hiltViewModel()){
+
+
     var name by remember { mutableStateOf("") }
     val passwState = remember {TextFieldState("")}
-    var errorText by remember { mutableStateOf("") }
+    //var errorText by remember { mutableStateOf("") }
+
+    val loginState by vm.loginState.collectAsState()
+
+    LaunchedEffect(loginState) {
+        if (loginState is AuthResult.Success) {
+            onLoginSuccess()
+            vm.consumeState()
+        }
+    }
+
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.CenterStart
@@ -81,20 +90,14 @@ fun LoginFragment(onLoginSuccess: () -> Unit){
                     placeholder = "Password",
                 )
 
-                if(!errorText.isEmpty())
-                    Text(errorText, style = TextStyles.errorText)
+                if (loginState is AuthResult.Error)
+                    Text((loginState as AuthResult.Error).msg
+                        , style = TextStyles.errorText)
 
                 Spacer(Modifier.height(20.dp))
                 SunsetButton(
                     {
-                        when(val result = AuthMan.login(name,passwState.toString())){
-                            is AuthResult.Error -> {
-                                errorText = "Auth Error! " + result.msg
-                            }
-                            is AuthResult.Success -> {
-                                onLoginSuccess()
-                            }
-                        }
+                        vm.login(name,passwState.text.toString())
                     },
                     "Login"
                 )

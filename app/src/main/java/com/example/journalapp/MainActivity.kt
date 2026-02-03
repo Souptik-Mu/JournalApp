@@ -16,7 +16,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import androidx.navigation.navigation
 import dagger.hilt.android.AndroidEntryPoint
-import com.example.journalapp.backend.JournalListVM
+import com.example.journalapp.ui.viewModels.JournalListVM
 import com.example.journalapp.backend.LiveScreen
 import com.example.journalapp.ui.fragment.HomePage
 import com.example.journalapp.ui.fragment.JournalPage

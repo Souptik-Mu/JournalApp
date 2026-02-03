@@ -12,7 +12,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.journalapp"
-        minSdk = 34
+        minSdk = 31
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
@@ -63,8 +63,8 @@ dependencies {
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
 
     // Room (Ensuring compiler is KSP and runtime is included)
-    implementation("androidx.room:room-runtime:2.6.1")
-    implementation("androidx.room:room-ktx:2.6.1")
+    implementation("androidx.room:room-runtime:2.8.4")
+    implementation("androidx.room:room-ktx:2.8.4")
     ksp(libs.androidx.room.compiler)
 
     testImplementation(libs.junit)

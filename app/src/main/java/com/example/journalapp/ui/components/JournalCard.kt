@@ -1,8 +1,6 @@
 package com.example.journalapp.ui.components
 
 import android.content.res.Configuration
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -39,7 +37,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.journalapp.R
-import com.example.journalapp.backend.JournalEntry
+import com.example.journalapp.backend.models.JournalEntry
 import com.example.journalapp.ui.theme.JournalAppTheme
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter

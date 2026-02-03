@@ -15,6 +15,8 @@ import androidx.compose.material.icons.filled.MailOutline
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -25,10 +27,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.example.journalapp.R
-import com.example.journalapp.backend.AuthMan
+import com.example.journalapp.backend.data.repository.AuthMan
 import com.example.journalapp.backend.AuthResult
 import com.example.journalapp.backend.LiveScreen
 import com.example.journalapp.ui.components.PasswordField
@@ -36,15 +39,26 @@ import com.example.journalapp.ui.components.SunsetButton
 import com.example.journalapp.ui.components.TextBox
 import com.example.journalapp.ui.theme.JournalAppTheme
 import com.example.journalapp.ui.theme.TextStyles
+import com.example.journalapp.ui.viewModels.AuthVM
 
 @Composable
-fun SignupFragment(onSignupSuccess: () -> Unit){
+fun SignupFragment(onSignupSuccess: () -> Unit,vm: AuthVM = hiltViewModel()){
 
     var name by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     val passwState = remember {TextFieldState("")}
     val passwStateC = remember {TextFieldState("")}
     var errorText by remember { mutableStateOf("") }
+
+    val signupState by vm.loginState.collectAsState()
+
+    LaunchedEffect(signupState) {
+        if (signupState is AuthResult.Success) {
+            onSignupSuccess()
+            vm.consumeState()
+        }
+    }
+
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.CenterStart
@@ -87,24 +101,18 @@ fun SignupFragment(onSignupSuccess: () -> Unit){
                     placeholder = "Conform Password",
                 )
 
-                if(!errorText.isEmpty())
-                    Text(errorText, style = TextStyles.errorText)
+                if (signupState is AuthResult.Error)
+                    Text(
+                        (signupState as AuthResult.Error).msg
+                        , style = TextStyles.errorText
+                    )
 
                 Spacer(Modifier.height(20.dp))
                 SunsetButton(
                     {
-                        if(passwStateC.text != passwState.text) {
-                            errorText = "Enter correct password!"
+                        if(passwState.text != passwStateC.text)
                             return@SunsetButton
-                        }
-                        when(val result= AuthMan.signUp(name,passwStateC.toString())){
-                            is AuthResult.Error -> {
-                                errorText = "Auth Error! " + result.msg
-                            }
-                            is AuthResult.Success -> {
-                                onSignupSuccess()
-                            }
-                        }
+                        vm.signUp(name, passwState.text.toString())
                     },
                     "Register"
                 )
