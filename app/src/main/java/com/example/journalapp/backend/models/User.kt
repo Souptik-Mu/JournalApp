@@ -9,5 +9,5 @@ data class User(
     @PrimaryKey(autoGenerate = true)
     val uId: Long =0,
     val name :String,
-    val pass :String
+    val pass :String    //use hash later
 )// user data

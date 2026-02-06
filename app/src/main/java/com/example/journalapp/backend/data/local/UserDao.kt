@@ -9,7 +9,7 @@ import com.example.journalapp.backend.models.User
 interface UserDao {
     @Insert
     suspend fun addUser(user: User): Long
-
     @Query("SELECT * FROM user_table WHERE name = :username LIMIT 1")
     suspend fun findByUsername(username: String): User?
+
 }

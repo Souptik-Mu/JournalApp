@@ -138,7 +138,7 @@ fun JournalCard(journal : JournalEntry, onClick: ()-> Unit){
 @Composable
 fun JCardPreview(){
     JournalAppTheme {
-        val j = JournalEntry(1,
+        val j = JournalEntry(1,0L,
             "Thoughts on the Future",
             "Feeling a bit reflective. Lots of" +
                     " decisions to make about my " + // remove space in new line

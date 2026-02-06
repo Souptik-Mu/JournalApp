@@ -24,9 +24,9 @@ class JournalListVM @Inject constructor(
             emptyList()
         )
 
-    fun addEntry(entry: JournalEntry) {
+    fun addEntry(title: String, content: String) {
         viewModelScope.launch {             //<-- this is a coroutine
-            repository.addEntry(entry)
+            repository.addEntry(title , content)
         }
     }
 

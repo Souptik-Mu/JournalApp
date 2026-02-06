@@ -24,7 +24,9 @@ object DatabaseModule {
         context,
         JournalDatabase::class.java,
         "journal_database"
-    ).build()
+    )
+        //.fallbackToDestructiveMigration(true)
+        .build()
 
     @Provides
     @Singleton

@@ -27,6 +27,7 @@ import com.example.journalapp.ui.theme.JournalAppTheme
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import com.example.journalapp.backend.SessionMan
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -116,9 +117,9 @@ fun JournalAppApp() {
                 JournalPage(
                     journal = journal,
                     onBack = { navCtrl.popBackStack() },
-                    onDone = {entry->
+                    onDone = {title,content->
                         if(journal==null)
-                            vm.addEntry(entry)
+                            vm.addEntry(title,content)
 
                         navCtrl.popBackStack()
                     }

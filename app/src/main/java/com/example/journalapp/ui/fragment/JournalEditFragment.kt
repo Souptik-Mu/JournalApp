@@ -44,7 +44,7 @@ import java.time.LocalDate
 fun JournalPage(
     journal : JournalEntry? = null,
     onBack: () -> Unit,
-    onDone: (JournalEntry) -> Unit
+    onDone: (String, String) -> Unit
 ){
     val editable by rememberSaveable { mutableStateOf(journal == null) }
     var title by rememberSaveable { mutableStateOf(journal?.title ?: "") }
@@ -56,7 +56,9 @@ fun JournalPage(
             onBack = onBack,
             onDone = {
                 if(editable)
-                    onDone(JournalEntry(title=title, content = content,date=date))
+                    onDone(title,  content) // add user id
+                //else
+                //    onDone(journal!!.copy(title=title, content = content))
             }
         ) }
     ) { innerPadding->
@@ -148,6 +150,6 @@ fun JournalTopbar(onBack: () -> Unit, onDone: () -> Unit){
 @Composable
 fun JournalPreview(){
     JournalAppTheme {
-        JournalPage(null,{},{})
+        JournalPage(null,{}, {_,_->})
     }
 }
