@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -76,7 +78,7 @@ fun JournalPage(
             BasicTextField(
                 value = title,
                 onValueChange = {title = it},
-                modifier = Modifier.fillMaxWidth().weight(0.1f),
+                modifier = Modifier.fillMaxWidth().weight(0.08f),
                 readOnly = !editable,
                 textStyle = TextStyles.subHeadingText,
                 singleLine = true,
@@ -94,11 +96,11 @@ fun JournalPage(
                 }
             )
             if(editable)
-                HorizontalDivider(color = Color.Black, thickness = 1.dp)
+                HorizontalDivider(color = Color.Black, thickness = 0.8.dp)
             BasicTextField(
                 value= content,
                 onValueChange = {content = it},
-                modifier = Modifier.padding(start=8.dp).fillMaxWidth(0.9f).weight(0.9f),
+                modifier = Modifier.padding(start=8.dp, top= 20.dp).fillMaxWidth(0.9f).weight(0.92f),
                 readOnly = !editable,
                 textStyle = TextStyles.bodyText,
                 decorationBox = {
@@ -108,7 +110,7 @@ fun JournalPage(
 
                         ) {
                         if(title.isEmpty() )
-                            Text("Write something here", style = TextStyles.placeholderText,fontSize = 16.sp)
+                            Text("Write something here", style = TextStyles.placeholderText,fontSize = 18.sp)
                         it()
                     }
                 }
@@ -124,14 +126,26 @@ fun JournalTopbar(onBack: () -> Unit, onDone: () -> Unit){
         title= {},
         navigationIcon = {
             IconButton(onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack,"")
+                Icon(
+                    Icons.AutoMirrored.Filled.ArrowBack,
+                    "",
+                    modifier = Modifier.size(28.dp)
+                        //.padding(start = 24.dp)
+                    )
             }
         },
         actions = {
-            IconButton(onDone) {
-                Icon(Icons.Default.Check,"")
+            Box(modifier = Modifier.padding(end = 10.dp)) {
+                IconButton(onDone) {
+                    Icon(
+                        Icons.Default.Check,
+                        "",
+                        modifier = Modifier.size(32.dp)
+                    )
+                }
             }
         },
+        expandedHeight = 52.dp,
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = Color.Transparent,
             scrolledContainerColor = Color.Transparent
